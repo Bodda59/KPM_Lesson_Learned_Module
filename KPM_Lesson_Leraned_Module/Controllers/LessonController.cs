@@ -19,7 +19,7 @@ namespace KPM_Lesson_Leraned_Module.Controllers
             _lessonService = lessonService;
         }
 
-        [HttpPost("CreateLesson")]
+        [HttpPost]
         public async Task<IActionResult> CreateLesson([FromBody] LessonDTO dto)
         {
             var created = await _lessonService.CreateLesson(dto);
@@ -30,14 +30,14 @@ namespace KPM_Lesson_Leraned_Module.Controllers
             return Ok(created);
         }
 
-        [HttpGet("GetAllLessons")]
+        [HttpGet]
         public async Task<IActionResult> GetAllLessons()
         {
             var result = await _lessonService.GetAllLessons();
             return Ok(result);
         }
 
-        [HttpGet("GetLessonById/{id}")]
+        [HttpGet("{id}")]
         public async Task<IActionResult> GetLessonById(Guid id)
         {
             var result = await _lessonService.GetLessonById(id);
@@ -48,8 +48,8 @@ namespace KPM_Lesson_Leraned_Module.Controllers
             return Ok(result);
         }
 
-        [HttpPut("UpdateLesson")]
-        public async Task<IActionResult> UpdateLesson([FromBody] LessonDTO dto)
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateLesson(Guid id, [FromBody] LessonDTO dto)
         {
             var updated = await _lessonService.UpdateLesson(dto);
             if (!updated)
@@ -59,7 +59,7 @@ namespace KPM_Lesson_Leraned_Module.Controllers
             return Ok();
         }
 
-        [HttpDelete("DeleteLesson/{id}")]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteLesson(Guid id)
         {
             var deleted = await _lessonService.DeleteLesson(id);

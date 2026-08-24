@@ -22,7 +22,7 @@ namespace KPM_Lesson_Leraned_Module.Controllers
             _functionService = functionService;
         }
 
-        [HttpPost("AddFunction")]
+        [HttpPost]
         public async Task<IActionResult> CreateFunction([FromBody] functionDTO functionDTO)
         {
             var createdFunction = await _functionService.CreateFunction(functionDTO);
@@ -33,14 +33,14 @@ namespace KPM_Lesson_Leraned_Module.Controllers
             return Ok(createdFunction);
         }
 
-        [HttpGet("GetAllFunctions")]
+        [HttpGet]
         public async Task<IActionResult> GetAllFunctions()
         {
             var functions = await _functionService.GetAllFunctions();
             return Ok(functions);
         }
 
-        [HttpGet("GetFunctionById/{id}")]
+        [HttpGet("{id}")]
         public async Task<IActionResult> GetFunctionById(Guid id)
         {
             var function = await _functionService.GetFunctionById(id);
@@ -51,7 +51,7 @@ namespace KPM_Lesson_Leraned_Module.Controllers
             return Ok(function);
         }
 
-        [HttpPut("UpdateFunction/{id}")]
+        [HttpPut("{id}")]
         public async Task<IActionResult> UpdateFunction(Guid id, [FromBody] functionDTO functionDTO)
         {
             var updatedFunction = await _functionService.UpdateFunction(id, functionDTO);
@@ -62,7 +62,7 @@ namespace KPM_Lesson_Leraned_Module.Controllers
             return Ok(updatedFunction);
         }
 
-        [HttpDelete("DeleteFunction/{id}")]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteFunction(Guid id)
         {
             var deletedFunction = await _functionService.DeleteFunction(id);
