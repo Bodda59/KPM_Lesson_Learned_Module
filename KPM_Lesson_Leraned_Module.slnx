@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Application/Application.csproj" Id="06003355-abe5-43ec-956a-04394e574d99" />
+  <Project Path="Domains/Domains.csproj" Id="43f56973-15c3-463e-ac83-052d4eb4ce56" />
+  <Project Path="Infrastructure/Infrastructure.csproj" Id="142267fd-51ee-473d-af04-e25767972085" />
+  <Project Path="KPM_Lesson_Leraned_Module/KPM_Lesson_Leraned_Module.csproj" />
+</Solution>

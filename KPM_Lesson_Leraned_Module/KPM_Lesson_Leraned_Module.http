@@ -1,0 +1,6 @@
+@KPM_Lesson_Leraned_Module_HostAddress = http://localhost:5150
+
+GET {{KPM_Lesson_Leraned_Module_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
